@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bé Vui Học" />
+  <meta name="theme-color" content="#FFF9EB" />
+  <title>Bé Vui Học — Chữ Cái, Tô Nét & Toán Cho Bé 2 Tuổi</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky-decor">
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+    <div class="cloud c3">☁️</div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div id="app">
+    <!-- Thanh điều hướng trên cùng cỡ lớn -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnHome" class="btn-3d btn-orange" aria-label="Trang chủ">🏠 Trang chủ</button>
+      </div>
+      <div class="topbar-right">
+        <div id="starBadge" class="star-badge" title="Vườn Sao của Bé">
+          <span>⭐</span>
+          <span id="starCount">0</span>
+        </div>
+        <button id="btnSound" class="btn-3d btn-yellow" aria-label="Âm thanh">🔊</button>
+        <button id="btnParent" class="btn-3d btn-white" aria-label="Phụ huynh">⚙️</button>
+      </div>
+    </header>
+
+    <!-- MÀN HÌNH CHÍNH: ĐẢO HỌC TẬP -->
+    <section id="screen-home" class="screen active">
+      <div class="home-header">
+        <h1 class="home-title">🌟 Đảo Bé Vui Học 🌟</h1>
+        <p class="home-subtitle">Chạm vào ô màu để cùng học và chơi nhé!</p>
+      </div>
+
+      <div class="island-grid">
+        <div id="cardAbc" class="island-card btn-orange">
+          <div class="island-icon">🅰️🐟</div>
+          <div class="island-label">Chữ Cái Vui Nhộn</div>
+          <div class="island-desc">29 chữ Tiếng Việt & Đố tìm chữ</div>
+        </div>
+
+        <div id="cardTrace" class="island-card btn-green">
+          <div class="island-icon">✍️🐝</div>
+          <div class="island-label">Bé Tập Tô Nét</div>
+          <div class="island-desc">Tô nét, chữ & số cùng Ong Vàng</div>
+        </div>
+
+        <div id="cardMath" class="island-card btn-blue">
+          <div class="island-icon">🔢🍎</div>
+          <div class="island-label">Đếm Số & Toán Vui</div>
+          <div class="island-desc">Chạm đếm 1–10 & So sánh lượng</div>
+        </div>
+
+        <div id="cardStickers" class="island-card btn-purple">
+          <div class="island-icon">🐼🦄</div>
+          <div class="island-label">Vườn Thú Cưng</div>
+          <div class="island-desc">Đổi sao vàng mở bạn thú mới</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHÂN KHU 1: CHỮ CÁI TIẾNG VIỆT -->
+    <section id="screen-abc" class="screen">
+      <div class="mode-tabs">
+        <button id="tabAbcFlash" class="btn-3d btn-orange mode-tab selected">📖 Xem Thẻ Chữ</button>
+        <button id="tabAbcQuiz" class="btn-3d btn-pink mode-tab">🎈 Đố Bé Tìm Chữ</button>
+      </div>
+
+      <!-- Chế độ Xem Thẻ & Tráo Thẻ -->
+      <div id="abcFlashStage" class="stage-box">
+        <div id="abcShowcase" class="abc-showcase">
+          <div id="abcBigLetter" class="abc-big-letter">A a</div>
+          <div id="abcWordCard" class="abc-word-card">
+            <span id="abcEmoji" class="abc-emoji">🐟</span>
+            <div id="abcWord" class="abc-word">Con Cá</div>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <button id="btnAbcPrev" class="btn-3d btn-blue">⬅️ Trước</button>
+          <button id="btnGlenn" class="btn-3d btn-yellow">⚡ Tráo thẻ tự động</button>
+          <span id="abcProgress" style="font-size:20px;font-weight:800;color:#64748B;">1 / 29</span>
+          <button id="btnAbcNext" class="btn-3d btn-green">Tiếp ➡️</button>
+        </div>
+      </div>
+
+      <!-- Chế độ Đố Bé Tìm Chữ -->
+      <div id="abcQuizStage" class="stage-box" style="display:none;">
+        <div class="quiz-prompt">
+          <span id="abcQuizText">Tìm chữ cái cùng bé!</span>
+          <button id="btnAbcReplayQuiz" class="btn-3d btn-yellow">🔊 Nghe lại</button>
+        </div>
+        <div id="abcQuizGrid" class="quiz-grid"></div>
+      </div>
+    </section>
+
+    <!-- PHÂN KHU 2: BÉ TẬP TÔ NÉT -->
+    <section id="screen-trace" class="screen">
+      <div class="stage-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:8px;">
+          <div id="traceTitle" style="font-size:28px;font-weight:900;color:#219E56;">✍️ Nét thẳng đứng</div>
+          <div style="display:flex;gap:12px;">
+            <button id="btnTraceClear" class="btn-3d btn-yellow">🔄 Tô lại</button>
+            <button id="btnTraceNext" class="btn-3d btn-green">Bài tiếp ➡️</button>
+          </div>
+        </div>
+
+        <div class="trace-layout">
+          <div class="trace-canvas-wrap">
+            <canvas id="traceCanvas"></canvas>
+          </div>
+          <div id="traceSidebar" class="trace-sidebar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHÂN KHU 3: ĐẾM SỐ & LÀM TOÁN -->
+    <section id="screen-math" class="screen">
+      <div class="mode-tabs">
+        <button id="tabMathCount" class="btn-3d btn-blue mode-tab selected">👆 Chạm Đếm 1 – 10</button>
+        <button id="tabMathGame" class="btn-3d btn-green mode-tab">🧩 Toán Vui Nhộn</button>
+      </div>
+
+      <!-- Chạm Đếm Từng Hình -->
+      <div id="mathCountStage" class="stage-box">
+        <div style="display:flex;align-items:center;gap:20px;">
+          <div id="countNumBig" class="count-header-num">1</div>
+          <div id="countInstruction" style="font-size:26px;font-weight:800;color:#475569;">Bé chạm đếm từng hình nhé!</div>
+        </div>
+        <div id="countArena" class="count-arena"></div>
+        <div class="nav-controls">
+          <button id="btnCountPrev" class="btn-3d btn-blue">⬅️ Số trước</button>
+          <button id="btnCountNext" class="btn-3d btn-green">Số tiếp ➡️</button>
+        </div>
+      </div>
+
+      <!-- Đố Toán Trực Quan -->
+      <div id="mathGameStage" class="stage-box" style="display:none;">
+        <div class="quiz-prompt">
+          <span id="mathQuestionText">Đố toán vui nhộn!</span>
+          <button id="btnMathReplay" class="btn-3d btn-yellow">🔊 Nghe lại</button>
+        </div>
+        <div id="mathVisualBox" style="margin:8px 0;"></div>
+        <div id="mathChoiceGrid" class="quiz-grid"></div>
+      </div>
+    </section>
+
+    <!-- PHÂN KHU 4: VƯỜN THÚ CƯNG KHEN THƯỞNG -->
+    <section id="screen-stickers" class="screen">
+      <div class="stage-box" style="justify-content:flex-start;">
+        <h2 style="margin:6px 0 12px;font-size:32px;font-weight:900;color:#7442E0;">🌈 Vườn Thú Cưng Của Bé</h2>
+        <div id="stickerGrid" class="sticker-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL CỔNG KHÓA PHỤ HUYNH -->
+  <div id="parentModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div id="gateStep1">
+        <h2 id="gateQuestion" style="margin-top:0;font-size:28px;">Góc Phụ Huynh</h2>
+        <p style="color:#64748B;font-size:18px;font-weight:600;">Vui lòng chọn đáp án đúng để mở cài đặt:</p>
+        <div id="gateChoices" style="display:flex;justify-content:center;gap:16px;margin:24px 0;"></div>
+      </div>
+
+      <div id="gateStep2" style="display:none;">
+        <h2 style="margin-top:0;color:#2D3142;">⏰ Hẹn Giờ Bảo Vệ Mắt Cho Bé</h2>
+        <p style="font-size:17px;color:#475569;">Trạng thái: <strong id="timerStatus">Không giới hạn</strong></p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0;">
+          <button class="btn-3d btn-green" data-timer="10">10 phút</button>
+          <button class="btn-3d btn-blue" data-timer="15">15 phút</button>
+          <button class="btn-3d btn-purple" data-timer="20">20 phút</button>
+          <button class="btn-3d btn-white" data-timer="0">Tắt hẹn giờ</button>
+        </div>
+        <p style="font-size:15px;color:#64748B;margin-top:12px;">
+          💡 Mẹo cài toàn màn hình trên iPad: Mở bằng <strong>Safari</strong> → bấm nút <strong>Chia sẻ (Share)</strong> → chọn <strong>Thêm vào Màn hình chính</strong>.
+        </p>
+      </div>
+
+      <button id="btnCloseParent" class="btn-3d btn-orange" style="margin-top:10px;">Đóng</button>
+    </div>
+  </div>
+
+  <!-- MODAL BẠN GẤU ĐI NGỦ (HẾT GIỜ CHƠI) -->
+  <div id="sleepModal" class="modal-backdrop">
+    <div class="modal-card" style="background:#1E293B;color:#FFF;">
+      <div style="font-size:96px;">🧸💤</div>
+      <h2 style="font-size:32px;margin:10px 0;color:#FFD23F;">Bạn Gấu Bông buồn ngủ rồi!</h2>
+      <p style="font-size:20px;line-height:1.5;color:#E2E8F0;">
+        Bé học giỏi lắm! Bây giờ mình cho đôi mắt xinh nghỉ ngơi và đi uống nước cùng ba mẹ nhé!
+      </p>
+      <button id="btnWakeBear" class="btn-3d btn-blue" style="margin-top:16px;font-size:18px;">Phụ huynh mở tiếp</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
